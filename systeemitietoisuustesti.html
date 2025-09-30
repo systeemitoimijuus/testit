@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Systeemitietoisuustesti</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f9f9f9;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .scale {
+      margin-top: 8px;
+    }
+    .scale label {
+      margin-right: 15px;
+    }
+    button {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 25px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #555;
+    }
+    #result {
+      margin-top: 30px;
+      padding: 20px;
+      background: #e6ffe6;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Systeemitietoisuustesti</h1>
+  <p>Arvioi seuraavat väittämät asteikolla 1–5:</p>
+  <ul>
+    <li><strong>1 = täysin eri mieltä</strong></li>
+    <li><strong>2 = jokseenkin eri mieltä</strong></li>
+    <li><strong>3 = en osaa sanoa</strong></li>
+    <li><strong>4 = jokseenkin samaa mieltä</strong></li>
+    <li><strong>5 = täysin samaa mieltä</strong></li>
+  </ul>
+
+  <form id="quiz">
+    <!-- Kysymykset -->
+    <div class="question">
+      <p>1. Kun teen päätöksiä, mietin miten ne liittyvät laajempaan kokonaisuuteen.</p>
+      <div class="scale">
+        <label><input type="radio" name="q1" value="1">1</label>
+        <label><input type="radio" name="q1" value="2">2</label>
+        <label><input type="radio" name="q1" value="3">3</label>
+        <label><input type="radio" name="q1" value="4">4</label>
+        <label><input type="radio" name="q1" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>2. Minulle on luontevaa ajatella, että kokonaisuus toimii eri tavalla kuin sen yksittäiset osat.</p>
+      <div class="scale">
+        <label><input type="radio" name="q2" value="1">1</label>
+        <label><input type="radio" name="q2" value="2">2</label>
+        <label><input type="radio" name="q2" value="3">3</label>
+        <label><input type="radio" name="q2" value="4">4</label>
+        <label><input type="radio" name="q2" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>3. Huomioin, että tekemieni päätösten seuraukset näkyvät usein vasta viiveellä.</p>
+      <div class="scale">
+        <label><input type="radio" name="q3" value="1">1</label>
+        <label><input type="radio" name="q3" value="2">2</label>
+        <label><input type="radio" name="q3" value="3">3</label>
+        <label><input type="radio" name="q3" value="4">4</label>
+        <label><input type="radio" name="q3" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>4. Ajattelen usein, että asioita kertyy tai vähenee ajan myötä (esim. raha, osaaminen, luottamus).</p>
+      <div class="scale">
+        <label><input type="radio" name="q4" value="1">1</label>
+        <label><input type="radio" name="q4" value="2">2</label>
+        <label><input type="radio" name="q4" value="3">3</label>
+        <label><input type="radio" name="q4" value="4">4</label>
+        <label><input type="radio" name="q4" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>5. Olen huomannut tilanteita, joissa oma toimintani saa aikaan lisää samaa (esim. innostus tarttuu tai riita paisuu).</p>
+      <div class="scale">
+        <label><input type="radio" name="q5" value="1">1</label>
+        <label><input type="radio" name="q5" value="2">2</label>
+        <label><input type="radio" name="q5" value="3">3</label>
+        <label><input type="radio" name="q5" value="4">4</label>
+        <label><input type="radio" name="q5" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>6. Olen huomannut tilanteita, joissa ryhmä tai järjestelmä hakeutuu tasapainoon (esim. tilanne rauhoittuu ohjauksen myötä).</p>
+      <div class="scale">
+        <label><input type="radio" name="q6" value="1">1</label>
+        <label><input type="radio" name="q6" value="2">2</label>
+        <label><input type="radio" name="q6" value="3">3</label>
+        <label><input type="radio" name="q6" value="4">4</label>
+        <label><input type="radio" name="q6" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>7. Uskon, että pienet teot tai muutokset voivat joskus johtaa yllättävän suuriin vaikutuksiin.</p>
+      <div class="scale">
+        <label><input type="radio" name="q7" value="1">1</label>
+        <label><input type="radio" name="q7" value="2">2</label>
+        <label><input type="radio" name="q7" value="3">3</label>
+        <label><input type="radio" name="q7" value="4">4</label>
+        <label><input type="radio" name="q7" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>8. Olen nähnyt tilanteita, joissa ihmiset löytävät itse ratkaisuja ilman, että kukaan “johtaa” heitä.</p>
+      <div class="scale">
+        <label><input type="radio" name="q8" value="1">1</label>
+        <label><input type="radio" name="q8" value="2">2</label>
+        <label><input type="radio" name="q8" value="3">3</label>
+        <label><input type="radio" name="q8" value="4">4</label>
+        <label><input type="radio" name="q8" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>9. Yritän ymmärtää asioita eri ihmisten näkökulmista, vaikka ne olisivat ristiriidassa keskenään.</p>
+      <div class="scale">
+        <label><input type="radio" name="q9" value="1">1</label>
+        <label><input type="radio" name="q9" value="2">2</label>
+        <label><input type="radio" name="q9" value="3">3</label>
+        <label><input type="radio" name="q9" value="4">4</label>
+        <label><input type="radio" name="q9" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>10. Uskon, että monimutkaisissa tilanteissa voi olla useita yhtä perusteltuja näkemyksiä.</p>
+      <div class="scale">
+        <label><input type="radio" name="q10" value="1">1</label>
+        <label><input type="radio" name="q10" value="2">2</label>
+        <label><input type="radio" name="q10" value="3">3</label>
+        <label><input type="radio" name="q10" value="4">4</label>
+        <label><input type="radio" name="q10" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>11. Kun hahmotan ongelmaa, mietin myös sitä, kenen näkökulma jää helposti ulkopuolelle.</p>
+      <div class="scale">
+        <label><input type="radio" name="q11" value="1">1</label>
+        <label><input type="radio" name="q11" value="2">2</label>
+        <label><input type="radio" name="q11" value="3">3</label>
+        <label><input type="radio" name="q11" value="4">4</label>
+        <label><input type="radio" name="q11" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>12. Ymmärrän, että jokaisessa ratkaisussa on mukana arvoja ja valintoja, ei vain faktoja.</p>
+      <div class="scale">
+        <label><input type="radio" name="q12" value="1">1</label>
+        <label><input type="radio" name="q12" value="2">2</label>
+        <label><input type="radio" name="q12" value="3">3</label>
+        <label><input type="radio" name="q12" value="4">4</label>
+        <label><input type="radio" name="q12" value="5">5</label>
+      </div>
+    </div>
+  </form>
+
+  <button onclick="calculateResult()">Tarkista tulos</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateResult() {
+      const form = document.getElementById('quiz');
+      const data = new FormData(form);
+      let sum = 0;
+      let count = 0;
+
+      for (let [key, value] of data.entries()) {
+        sum += parseInt(value);
+        count++;
+      }
+
+      if (count < 12) {
+        alert("Vastaa kaikkiin väittämiin ennen tuloksen tarkistamista!");
+        return;
+      }
+
+      let avg = sum / count;
+      let profile = "";
+
+      if (avg < 2) {
+        profile = "Kapean fokuksen tarkastelija – näet asiat selkeästi lähinäkökulmasta, mutta voit kehittää kykyäsi huomioida laajempia systeemisiä yhteyksiä.";
+      } else if (avg < 3) {
+        profile = "Analyyttinen hahmottaja – osaat tunnistaa joitakin systeemisiä piirteitä, mutta tietoisuuden syventäminen voisi auttaa näkemään kokonaisuuksia paremmin.";
+      } else if (avg < 4) {
+        profile = "Moninäkökulmainen havainnoija – hahmotat systeemejä monelta suunnalta ja huomioit useita tekijöitä.";
+      } else {
+        profile = "Systeemiälykäs tarkastelija – yhdistät laaja-alaisen systeemitietoisuuden ja kyvyn nähdä kokonaisuuden dynaamiset yhteydet.";
+      }
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = "<h2>Tuloksesi</h2><p>" + profile + "</p>";
+    }
+  </script>
+</body>
+</html>
